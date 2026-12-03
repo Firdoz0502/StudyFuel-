@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyFuel | Smart Study Planner</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#home">⚡ StudyFuel</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="#planner">Study Planner</a></li>
+                <li class="nav-item"><a class="nav-link" href="#schedule">My Schedule</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container text-center">
+        <span class="hero-tag">YOUR PERSONAL STUDY COMPANION</span>
+
+        <h1>
+            Study Smart.<br>
+            <span>Stay Focused.</span>
+        </h1>
+
+        <p>
+            Organize multiple subjects, prioritize difficult topics,
+            manage your breaks and make every study minute count.
+        </p>
+
+        <a href="#planner" class="btn primary-btn">
+            Create My Study Plan →
+        </a>
+    </div>
+</section>
+
+<!-- DAILY PROGRESS DASHBOARD -->
+<section class="dashboard-section" id="dashboard">
+    <div class="container">
+
+        <div class="dashboard-heading">
+            <div>
+                <span class="dashboard-tag">YOUR PERFORMANCE</span>
+                <h2>Daily Progress Dashboard</h2>
+                <p>Track your study activities and reach your daily goals.</p>
+            </div>
+
+            <div class="today-date" id="dashboardDate"></div>
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <div class="stat-icon purple-icon">📚</div>
+                    <h3 id="totalStudyHours">0h 0m</h3>
+                    <p>Total Planned Study</p>
+                    <small>Your daily study target</small>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <div class="stat-icon green-icon">✅</div>
+                    <h3 id="completedSessions">0</h3>
+                    <p>Completed Sessions</p>
+                    <small>Sessions you have finished</small>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <div class="stat-icon orange-icon">⏳</div>
+                    <h3 id="remainingStudyTime">0h 0m</h3>
+                    <p>Remaining Study Time</p>
+                    <small>Time left in your plan</small>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-card">
+                    <div class="stat-icon blue-icon">🎯</div>
+                    <h3 id="dailyProgress">0%</h3>
+                    <p>Daily Goal Progress</p>
+                    <small>Your completed study target</small>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- OVERALL PROGRESS -->
+        <div class="progress-panel">
+
+            <div class="progress-panel-heading">
+                <div>
+                    <h4>Today's Study Goal</h4>
+                    <p>Every completed session brings you closer to your goal.</p>
+                </div>
+
+                <strong id="progressLabel">0% Completed</strong>
+            </div>
+
+            <div class="progress dashboard-progress">
+                <div class="progress-bar" id="overallProgressBar"
+                     role="progressbar"
+                     style="width: 0%"
+                     aria-valuenow="0"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                </div>
+            </div>
+
+            <p class="motivation-message" id="motivationMessage">
+                🌱 Your progress starts with one study session. Generate your study plan!
+            </p>
+
+        </div>
+
+        <!-- SUBJECT-WISE PROGRESS -->
+        <div class="subject-progress-panel">
+
+            <h4>📊 Subject-wise Progress</h4>
+
+            <p class="subject-progress-subtitle">
+                Monitor how much of each subject you have completed.
+            </p>
+
+            <div id="subjectProgressList">
+
+                <div class="dashboard-empty">
+                    📖 Your subject progress will appear here
+                    after generating a study schedule.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- STUDY PLANNER -->
+<section class="planner-section" id="planner">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <h2>Create Your Study Plan</h2>
+            <p>
+                Add your subjects and let StudyFuel divide your
+                available time based on priority.
+            </p>
+        </div>
+
+        <div class="planner-card mx-auto">
+
+            <h4 class="card-heading">📚 Your Subjects</h4>
+
+            <p class="helper-text">
+                Add all the subjects you want to study.
+                Choose a priority for each subject.
+            </p>
+
+            <div id="subjectList">
+
+                <div class="subject-row">
+                    <div class="row align-items-end">
+
+                        <div class="col-md-7 mb-3">
+                            <label class="form-label">Subject Name</label>
+                            <input type="text"
+                                   class="form-control subject-name"
+                                   placeholder="Example: Python">
+                        </div>
+
+                        <div class="col-md-5 mb-3">
+                            <label class="form-label">Priority Level</label>
+                            <select class="form-select subject-priority">
+                                <option value="3">Difficult</option>
+                                <option value="2" selected>Medium</option>
+                                <option value="1">Easy</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="remove-btn"
+                            onclick="removeSubject(this)">
+                        ✕ Remove Subject
+                    </button>
+                </div>
+
+            </div>
+
+            <button type="button" class="add-btn"
+                    onclick="addSubject()">
+                + Add Another Subject
+            </button>
+
+            <hr>
+
+            <h4 class="card-heading">⏰ Study Settings</h4>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+                    <label class="form-label">Study Start Time</label>
+                    <input type="time" id="startTime"
+                           class="form-control" value="09:00">
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <label class="form-label">Total Study Hours</label>
+                    <input type="number" id="studyHours"
+                           class="form-control"
+                           placeholder="Example: 4"
+                           min="1" max="12" step="0.5">
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <label class="form-label">Study Session</label>
+                    <select id="sessionTime" class="form-select">
+                        <option value="25">25 Minutes</option>
+                        <option value="30">30 Minutes</option>
+                        <option value="45" selected>45 Minutes</option>
+                        <option value="50">50 Minutes</option>
+                        <option value="60">60 Minutes</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <label class="form-label">Break Duration</label>
+                    <select id="breakTime" class="form-select">
+                        <option value="5">5 Minutes</option>
+                        <option value="10" selected>10 Minutes</option>
+                        <option value="15">15 Minutes</option>
+                        <option value="20">20 Minutes</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="btn generate-btn w-100"
+                    onclick="generateSchedule()">
+                ✨ Generate My Study Schedule
+            </button>
+
+            <button type="button"
+                    id="enableAlertsBtn"
+                    class="alerts-btn w-100"
+                    onclick="enableStudyAlerts()">
+                🔔 Enable Study Reminders
+            </button>
+
+            <p id="errorMessage" class="error-message"></p>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FOCUS TIMER SECTION -->
+<section class="focus-timer-section" id="focusTimer">
+    <div class="container">
+
+        <h2 class="section-title">Focus Timer</h2>
+        <p class="section-subtitle">
+            Stay focused, take breaks and achieve your study goals!
+        </p>
+
+        <div class="focus-timer-card">
+
+            <div class="timer-modes">
+                <button class="timer-mode active"
+                        onclick="setTimerMode('focus')">
+                    Focus
+                </button>
+
+                <button class="timer-mode"
+                        onclick="setTimerMode('short')">
+                    Short Break
+                </button>
+
+                <button class="timer-mode"
+                        onclick="setTimerMode('long')">
+                    Long Break
+                </button>
+            </div>
+
+            <div class="timer-circle">
+                <div class="timer-content">
+                    <h1 id="timerDisplay">25:00</h1>
+                    <p id="timerStatus">Ready to focus?</p>
+                </div>
+            </div>
+
+            <div class="timer-progress">
+                <div id="timerProgressBar"></div>
+            </div>
+
+            <div class="timer-buttons">
+                <button class="timer-start-btn"
+                        onclick="startTimer()"
+                        id="startTimerBtn">
+                    Start
+                </button>
+
+                <button class="timer-control-btn"
+                        onclick="pauseTimer()">
+                    Pause
+                </button>
+
+                <button class="timer-control-btn"
+                        onclick="resetTimer()">
+                    Reset
+                </button>
+            </div>
+
+            <p class="timer-tip">
+                💜 Small steps every day lead to big achievements!
+            </p>
+
+        </div>
+    </div>
+</section>
+<!-- END FOCUS TIMER -->
+
+
+<!-- DAILY STUDY TRACKER -->
+<section class="study-tracker-section" id="studyTracker">
+    <div class="container">
+
+        <h2 class="section-title">My Study Progress</h2>
+        <p class="section-subtitle">
+            Track your consistency and celebrate your achievements!
+        </p>
+
+        <div class="tracker-grid">
+
+            <div class="tracker-card">
+                <div class="tracker-icon">📚</div>
+                <h3 id="totalFocusSessions">0</h3>
+                <p>Completed Sessions</p>
+            </div>
+
+            <div class="tracker-card">
+                <div class="tracker-icon">⏱️</div>
+                <h3 id="totalStudyMinutes">0</h3>
+                <p>Study Minutes</p>
+            </div>
+
+            <div class="tracker-card">
+                <div class="tracker-icon">🔥</div>
+                <h3 id="currentStreak">0</h3>
+                <p>Current Streak</p>
+            </div>
+
+            <div class="tracker-card">
+                <div class="tracker-icon">🏆</div>
+                <h3 id="bestStreak">0</h3>
+                <p>Best Streak</p>
+            </div>
+
+        </div>
+
+        <div class="daily-goal-card">
+            <h4>🎯 Daily Study Goal</h4>
+
+            <p>Set your daily target in minutes</p>
+
+            <div class="goal-input">
+                <input type="number"
+                       id="dailyGoalInput"
+                       min="1"
+                       max="1440"
+                       value="120">
+
+                <button onclick="saveDailyGoal()">
+                    Save Goal
+                </button>
+            </div>
+
+            <div class="goal-progress-info">
+                <span id="goalProgressText">0 / 120 minutes</span>
+                <span id="goalPercentage">0%</span>
+            </div>
+
+            <div class="goal-progress-bar">
+                <div id="dailyGoalProgress"></div>
+            </div>
+
+            <p id="goalMessage">
+                Start studying to reach your daily goal! 💜
+            </p>
+        </div>
+
+    </div>
+</section>
+<!-- END DAILY STUDY TRACKER -->
+
+
+<!-- SCHEDULE -->
+<section class="schedule-section" id="schedule">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <h2>Your Personalized Timetable</h2>
+            <p>Your priority-based study timetable will appear here.</p>
+        </div>
+
+        <div id="scheduleOutput" class="schedule-output">
+
+            <div class="empty-state">
+                <div class="empty-icon">📅</div>
+                <h5>No Schedule Yet!</h5>
+                <p>Add your subjects and generate your timetable.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container text-center">
+        <h4>⚡ StudyFuel</h4>
+        <p>Fuel your focus. Build your future.</p>
+        <small>© 2026 StudyFuel. All Rights Reserved.</small>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
